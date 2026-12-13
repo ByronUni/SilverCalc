@@ -1,0 +1,9 @@
+/node_modules
+/.pnp
+.pnp.*
+/.next/
+/out/
+.DS_Store
+*.pem
+npm-debug.log*
+.env*
