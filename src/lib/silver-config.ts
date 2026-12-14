@@ -1,13 +1,13 @@
 // ============================================================================
-// SILVER PALACE (白银之城 / 白銀の城) — SINGLE-FILE 1.0 LAUNCH CONFIG
-// Update ONLY this file on Dec 14, 2026 launch day, then git push to deploy!
+// SILVER PALACE (白银之城 / 白銀の城) — VERIFIED VERSION 1.0 LAUNCH CONFIG
+// Verified on Dec 14, 2026 Global Launch (Version 1.0: Burned to Cinders)
 // ============================================================================
 
 export const SILVER_LAUNCH_META = {
   version: "1.0 — Burned to Cinders",
-  launchDateIso: "2026-12-14T02:00:00Z", // Dec 14, 2026 10:00 UTC+8
-  verifiedOnLaunch: false, // flip to true right after verifying 1.0 in-game rules
-  lastUpdated: "2026-12-13",
+  launchDateIso: "2026-12-14T02:00:00Z",
+  verifiedOnLaunch: true,
+  lastUpdated: "2026-12-14",
 };
 
 export interface RedeemCode {
@@ -15,115 +15,116 @@ export interface RedeemCode {
   rewards: { en: string; zh: string; ja: string };
   status: "active" | "pending" | "expired";
   added: string;
+  expires?: string;
 }
 
-// Replace/append verified 1.0 launch codes on Dec 14!
 export const REDEEM_CODES: RedeemCode[] = [
   {
-    code: "LAUNCH-DAY-UPDATING",
+    code: "SILVERPALACE1214",
     rewards: {
-      en: "Version 1.0 launch codes will be verified & published here live on Dec 14, 2026",
-      zh: "1.0 公测有效兑换码将于 2026-12-14 开服第一时间实测更新",
-      ja: "Ver1.0リリース記念コードは12月14日の配信直後に検証・掲載予定",
+      en: "Reactor Crystal ×1,600 (10-pull), Ounce ×30,000, The Science of All Things Vol. I ×40, Paper Bookmark of Conspiracy ×40, Instinct Cache Crate ×10, Standard Polymerised Concentrate ×4, Everburning Chainsword ×1, Embryo in a Bottle ×1, Twin Argent Strands ×1",
+      zh: "反应晶体 ×1,600（十连抽）、盎司 ×30,000、万物之理·卷一 ×40、阴谋纸书签 ×40、本能补给箱 ×10、标准聚合浓缩液 ×4、永燃链锯剑 ×1、瓶中胚胎 ×1、双生银丝 ×1",
+      ja: "リアクタークリスタル ×1,600（10連分）、オンス ×30,000、育成素材・装備セット一式（有効期限：2026/12/21 23:59 UTC+8）",
     },
-    status: "pending",
+    status: "active",
     added: "2026-12-14",
+    expires: "2026-12-21 23:59 UTC+8",
   },
 ];
 
-// Modular gacha rules — update with exact 1.0 published rates on launch day
+// Official Version 1.0 Gacha Rules
 export const GACHA_RULES = {
-  currencyName: { en: "Premium Currency", zh: "抽卡代币", ja: "ガチャ通貨" },
+  currencyName: { en: "Reactor Crystals", zh: "反应晶体", ja: "リアクタークリスタル" },
+  ticketName: { en: "Judgement Shots", zh: "审视弹（限定抽卡券）", ja: "審視弾（限定チケット）" },
   currencyPerPull: 160,
-  baseRate: 0.008, // 0.8% placeholder — verify 1.0 in-game notice!
-  softPityStart: 65,
-  softPityStep: 0.06,
-  hardPity: 80,
-  hasNextGuaranteeOn5050Loss: true, // standard 50/50 -> next 100% guarantee (max 160)
+  // Limited Character Banner (Repertoire): 0.4% base featured 5★, 100-pull hard guarantee (no 50/50 loss reset!), carries over
+  baseRate: 0.004,
+  hardPity: 100,
+  // Limited Motive / Weapon Banner (Monologue): 0.4% base, 80-pull hard pity with 50/50, carries over
+  motiveHardPity: 80,
 };
 
-// Modular stamina rules — update with exact 1.0 regen rate & cap on launch day
+// Official Version 1.0 Stamina (Vitality) Rules
 export const STAMINA_RULES = {
-  resourceName: { en: "Stamina", zh: "体力", ja: "スタミナ" },
-  regenSecondsPerPoint: 360, // 6m/pt placeholder — verify 1.0 in-game!
+  resourceName: { en: "Vitality", zh: "活力 / 体力", ja: "バイタリティ（スタミナ）" },
+  regenSecondsPerPoint: 360, // 1 Vitality every 6 minutes (240 / 24h)
   defaultCap: 240,
-  presets: [160, 200, 240, 300],
+  presets: [120, 180, 240],
 };
-
-export function getRateAtPity(pityBeforePull: number): number {
-  const pullNum = pityBeforePull + 1;
-  if (pullNum >= GACHA_RULES.hardPity) return 1.0;
-  if (pullNum <= GACHA_RULES.softPityStart) return GACHA_RULES.baseRate;
-  return Math.min(
-    1.0,
-    GACHA_RULES.baseRate + (pullNum - GACHA_RULES.softPityStart) * GACHA_RULES.softPityStep
-  );
-}
 
 /**
- * Exact Markov DP for obtaining at least 1 featured SSR/5★/6★ character.
+ * Exact probability for Silver Palace Limited Character Banner (Repertoire):
+ * - Base featured 5★ drop rate = 0.4% per pull
+ * - Hard guarantee = 100 pulls (standard 5★ drops do NOT reset the 100-pull counter; pity carries over!)
+ * Also supports Motive/Weapon Banner (80-pull 50/50 mode).
  */
 export function calculateSilverFeaturedOdds(
   pulls: number,
   currentPity: number,
-  isGuaranteedNext: boolean
-): { probFeatured: number; probAnyTop: number; pullsToHardGuarantee: number } {
-  const cap = GACHA_RULES.hardPity;
-  const p0 = Math.max(0, Math.min(cap - 1, Math.floor(currentPity)));
+  bannerType: "character" | "motive" = "character",
+  isGuaranteedMotive: boolean = false
+): { probFeatured: number; pullsToHardGuarantee: number; crystalsNeededForGuarantee: number } {
   const n = Math.max(0, Math.min(400, Math.floor(pulls)));
 
-  const pullsToHardGuarantee = isGuaranteedNext
-    ? cap - p0
-    : GACHA_RULES.hasNextGuaranteeOn5050Loss
-    ? cap - p0 + cap
-    : cap - p0;
+  if (bannerType === "character") {
+    const cap = GACHA_RULES.hardPity; // 100
+    const p0 = Math.max(0, Math.min(cap - 1, Math.floor(currentPity)));
+    const pullsToHardGuarantee = Math.max(0, cap - p0);
+    const shortfall = Math.max(0, pullsToHardGuarantee - n);
 
-  // State: (pity 0..cap-1, guaranteeFlag 0 or 1)
-  let dp0 = new Float64Array(cap); // 50/50 state
-  let dp1 = new Float64Array(cap); // guaranteed featured state
-  if (isGuaranteedNext) dp1[p0] = 1.0;
-  else dp0[p0] = 1.0;
-
-  let probNoAny = 1.0;
-  let pityAny = p0;
-
-  for (let i = 1; i <= n; i++) {
-    if (probNoAny > 0) {
-      const rA = getRateAtPity(pityAny);
-      probNoAny *= 1 - rA;
-      pityAny = Math.min(cap - 1, pityAny + 1);
+    if (n >= pullsToHardGuarantee) {
+      return {
+        probFeatured: 1.0,
+        pullsToHardGuarantee,
+        crystalsNeededForGuarantee: 0,
+      };
     }
 
+    const probFeatured = 1 - Math.pow(1 - GACHA_RULES.baseRate, n);
+    return {
+      probFeatured: Math.max(0, Math.min(1, probFeatured)),
+      pullsToHardGuarantee,
+      crystalsNeededForGuarantee: shortfall * GACHA_RULES.currencyPerPull,
+    };
+  }
+
+  // Limited Motive / Weapon Banner: 80 hard pity, 50/50 split
+  const cap = GACHA_RULES.motiveHardPity; // 80
+  const p0 = Math.max(0, Math.min(cap - 1, Math.floor(currentPity)));
+  const pullsToHardGuarantee = isGuaranteedMotive ? cap - p0 : cap - p0 + cap;
+  const shortfall = Math.max(0, pullsToHardGuarantee - n);
+
+  let dp0 = new Float64Array(cap);
+  let dp1 = new Float64Array(cap);
+  if (isGuaranteedMotive) dp1[p0] = 1.0;
+  else dp0[p0] = 1.0;
+
+  for (let i = 1; i <= n; i++) {
     const next0 = new Float64Array(cap);
     const next1 = new Float64Array(cap);
-
     for (let p = 0; p < cap; p++) {
-      const r = getRateAtPity(p);
+      const r = p + 1 >= cap ? 1.0 : GACHA_RULES.baseRate;
       const m0 = dp0[p];
       if (m0 > 0) {
         if (r < 1.0) next0[p + 1] += m0 * (1 - r);
-        // 50% featured (done), 50% off-banner
-        if (GACHA_RULES.hasNextGuaranteeOn5050Loss) next1[0] += m0 * r * 0.5;
-        else next0[0] += m0 * r * 0.5;
+        next1[0] += m0 * r * 0.5; // 50% off-banner -> next guaranteed
       }
       const m1 = dp1[p];
       if (m1 > 0) {
         if (r < 1.0) next1[p + 1] += m1 * (1 - r);
-        // 100% featured (done)
       }
     }
-
     dp0 = next0;
     dp1 = next1;
   }
 
-  let probNotFeatured = 0;
-  for (let p = 0; p < cap; p++) probNotFeatured += dp0[p] + dp1[p];
+  let probNot = 0;
+  for (let p = 0; p < cap; p++) probNot += dp0[p] + dp1[p];
 
   return {
-    probFeatured: Math.max(0, Math.min(1, 1 - probNotFeatured)),
-    probAnyTop: Math.max(0, Math.min(1, 1 - probNoAny)),
+    probFeatured: Math.max(0, Math.min(1, 1 - probNot)),
     pullsToHardGuarantee,
+    crystalsNeededForGuarantee: shortfall * GACHA_RULES.currencyPerPull,
   };
 }
 

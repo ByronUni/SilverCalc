@@ -67,6 +67,11 @@ export function CodesClient() {
                 </span>
               </div>
               <p className="text-xs text-slate-300">{item.rewards[lang]}</p>
+              {item.expires && (
+                <p className="text-[11px] text-amber-300">
+                  {lang === "zh" ? `有效期至：${item.expires}` : lang === "ja" ? `有効期限：${item.expires}` : `Valid until: ${item.expires}`}
+                </p>
+              )}
             </div>
 
             {item.status === "active" && (
