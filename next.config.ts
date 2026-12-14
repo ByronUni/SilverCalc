@@ -5,8 +5,8 @@ const isGitHubPages = process.env.GITHUB_PAGES === "true";
 const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
-  basePath: isGitHubPages ? "/silvercalc" : "",
-  assetPrefix: isGitHubPages ? "/silvercalc/" : "",
+  basePath: isGitHubPages ? "/SilverCalc" : "",
+  assetPrefix: isGitHubPages ? "/SilverCalc/" : "",
   images: {
     unoptimized: true,
   },

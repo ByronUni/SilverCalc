@@ -30,7 +30,7 @@ jobs:
       - name: Build static site
         env:
           GITHUB_PAGES: "true"
-          NEXT_PUBLIC_SITE_URL: "https://byronuni.github.io/silvercalc"
+          NEXT_PUBLIC_SITE_URL: "https://byronuni.github.io/SilverCalc"
         run: npm run build
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

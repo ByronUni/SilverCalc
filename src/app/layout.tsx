@@ -5,7 +5,7 @@ import { Footer } from "@/components/Footer";
 import { LanguageProvider } from "@/lib/i18n";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://byronuni.github.io/silvercalc"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://byronuni.github.io/SilverCalc"),
   title: {
     default: "SilverCalc — Silver Palace Redeem Codes, Pity Calculator & Stamina Timer",
     template: "%s | SilverCalc",
