@@ -6,6 +6,9 @@ import { LanguageProvider } from "@/lib/i18n";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://byronuni.github.io/SilverCalc"),
+  verification: {
+    google: "SDmSOb6NMc7qHD7aMaviEuX2sjaQn9iBXpslaeXDMyk",
+  },
   title: {
     default: "SilverCalc — Silver Palace Redeem Codes, Pity Calculator & Stamina Timer",
     template: "%s | SilverCalc",
