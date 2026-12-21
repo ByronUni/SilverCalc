@@ -10,17 +10,19 @@ export const metadata: Metadata = {
     google: "SDmSOb6NMc7qHD7aMaviEuX2sjaQn9iBXpslaeXDMyk",
   },
   title: {
-    default: "SilverCalc — Silver Palace Redeem Codes, Pity Calculator & Stamina Timer",
+    default: "SilverCalc — Silver Palace Stamina Timer (240 Cap), Redeem Codes & Pity Calculator",
     template: "%s | SilverCalc",
   },
   description:
-    "Fast browser-side Silver Palace (白银之城) Version 1.0 tools: verified launch redeem codes, gacha pity probability calculator, and stamina recovery timer.",
+    "Fast browser-side Silver Palace (白银之城) Version 1.0 tools: live Stamina (Vitality) timer (240 cap, 6 min/pt), 7 active Dec 2026 redeem codes, and 100-pull pity calculator.",
   keywords: [
+    "silver palace stamina",
+    "silver palace stamina timer",
+    "silver palace vitality cap",
     "silver palace redeem codes",
     "silver palace codes",
     "silver palace pity calculator",
     "silver palace gacha calculator",
-    "silver palace stamina timer",
     "白银之城 兑换码",
     "白銀の城 交換コード",
   ],

@@ -7,7 +7,7 @@ export const SILVER_LAUNCH_META = {
   version: "1.0 — Burned to Cinders",
   launchDateIso: "2026-12-14T02:00:00Z",
   verifiedOnLaunch: true,
-  lastUpdated: "2026-12-14",
+  lastUpdated: "2026-12-21",
 };
 
 export interface RedeemCode {
@@ -24,11 +24,71 @@ export const REDEEM_CODES: RedeemCode[] = [
     rewards: {
       en: "Reactor Crystal ×1,600 (10-pull), Ounce ×30,000, The Science of All Things Vol. I ×40, Paper Bookmark of Conspiracy ×40, Instinct Cache Crate ×10, Standard Polymerised Concentrate ×4, Everburning Chainsword ×1, Embryo in a Bottle ×1, Twin Argent Strands ×1",
       zh: "反应晶体 ×1,600（十连抽）、盎司 ×30,000、万物之理·卷一 ×40、阴谋纸书签 ×40、本能补给箱 ×10、标准聚合浓缩液 ×4、永燃链锯剑 ×1、瓶中胚胎 ×1、双生银丝 ×1",
-      ja: "リアクタークリスタル ×1,600（10連分）、オンス ×30,000、育成素材・装備セット一式（有効期限：2026/12/21 23:59 UTC+8）",
+      ja: "リアクタークリスタル ×1,600（10連分）、オンス ×30,000、育成素材・装備セット一式",
     },
     status: "active",
     added: "2026-12-14",
-    expires: "2026-12-21 23:59 UTC+8",
+    expires: "2026-12-21 23:59 UTC+8 (Last Chance!)",
+  },
+  {
+    code: "SILVERPALACESPB",
+    rewards: {
+      en: "Ounce ×20,000, The Science of All Things: Volume III ×3, Gold Bookmark of Simulation ×3",
+      zh: "盎司 ×20,000、万物之理·卷三 ×3、模拟金书签 ×3",
+      ja: "オンス ×20,000、万物の理・巻三 ×3、シミュレーション金しおり ×3",
+    },
+    status: "active",
+    added: "2026-12-15",
+  },
+  {
+    code: "SP1214",
+    rewards: {
+      en: "Ounce ×20,000, The Science of All Things: Volume III ×2, Gold Bookmark of Simulation ×2",
+      zh: "盎司 ×20,000、万物之理·卷三 ×2、模拟金书签 ×2",
+      ja: "オンス ×20,000、万物の理・巻三 ×2、シミュレーション金しおり ×2",
+    },
+    status: "active",
+    added: "2026-12-15",
+  },
+  {
+    code: "SP777",
+    rewards: {
+      en: "Ounce ×20,000, The Science of All Things: Volume III ×2, Gold Bookmark of Simulation ×2",
+      zh: "盎司 ×20,000、万物之理·卷三 ×2、模拟金书签 ×2",
+      ja: "オンス ×20,000、万物の理・巻三 ×2、シミュレーション金しおり ×2",
+    },
+    status: "active",
+    added: "2026-12-15",
+  },
+  {
+    code: "SP888",
+    rewards: {
+      en: "Ounce ×20,000, The Science of All Things: Volume III ×2, Gold Bookmark of Simulation ×2",
+      zh: "盎司 ×20,000、万物之理·卷三 ×2、模拟金书签 ×2",
+      ja: "オンス ×20,000、万物の理・巻三 ×2、シミュレーション金しおり ×2",
+    },
+    status: "active",
+    added: "2026-12-15",
+  },
+  {
+    code: "SILVERGIFT",
+    rewards: {
+      en: "Ounce ×20,000, The Science of All Things: Volume III ×2, Gold Bookmark of Simulation ×2",
+      zh: "盎司 ×20,000、万物之理·卷三 ×2、模拟金书签 ×2",
+      ja: "オンス ×20,000、万物の理・巻三 ×2、シミュレーション金しおり ×2",
+    },
+    status: "active",
+    added: "2026-12-15",
+  },
+  {
+    code: "JPOOH",
+    rewards: {
+      en: "Ounce ×20,000, The Science of All Things: Volume III ×2, Gold Bookmark of Simulation ×2 (Region-dependent)",
+      zh: "盎司 ×20,000、万物之理·卷三 ×2、模拟金书签 ×2（部分区服可用）",
+      ja: "オンス ×20,000、万物の理・巻三 ×2、シミュレーション金しおり ×2（一部地域対応）",
+    },
+    status: "active",
+    added: "2026-12-15",
   },
 ];
 
